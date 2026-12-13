@@ -9,7 +9,7 @@
     "seed": "node scripts/seed.js"
   },
   "keywords": ["beauty", "store", "ecommerce", "backend"],
-  "author": "Your Name",
+  "author": "Efrat Cohen",
   "license": "MIT",
   "dependencies": {
     "express": "^4.18.2",
