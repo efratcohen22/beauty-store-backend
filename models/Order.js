@@ -151,7 +151,7 @@ orderSchema.virtual('totalItems').get(function() {
 });
 
 // Generate unique order number
-orderSchema.pre('save', async function(next) {
+orderSchema.pre('validate', async function(next) {
   if (!this.orderNumber) {
     const date = new Date();
     const year = date.getFullYear().toString().slice(-2);
