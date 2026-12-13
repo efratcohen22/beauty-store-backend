@@ -26,16 +26,18 @@ flowchart LR
 ```
 
 ```
-server.js      app setup and route mounting
+app.js         middleware and route mounting
+server.js      database connection and startup
 routes/        products, auth, cart, orders, contact, upload
 middleware/    authentication, validation, error handling
 models/        User, Product, Cart, Order, ContactMessage
 scripts/       development seed data
+test/          API tests
 ```
 
 ## Stack
 
-Node.js, Express 4, MongoDB with Mongoose 8, JSON Web Tokens, bcrypt, Joi, Multer, and Cloudinary.
+Node.js, Express 4, MongoDB with Mongoose 9, JSON Web Tokens, bcrypt, Joi, Multer, and Cloudinary.
 
 ## Run locally
 
@@ -76,13 +78,21 @@ Send the token as `Authorization: Bearer <token>`. Guests pass their cart sessio
 curl "http://localhost:5000/api/products/featured"
 ```
 
+## Tests
+
+```bash
+npm test
+```
+
+The API tests cover accounts, roles, orders and stock, guest carts, and query handling. They need a running MongoDB and use a separate `beauty-store-test` database, which they clear. Set `TEST_MONGODB_URI` to use another one. GitHub Actions runs them on every pull request.
+
 ## Limitations and next steps
 
-- There are no automated tests yet. Order creation and stock handling are the first candidates.
 - Stock is checked and then updated in separate steps, so two simultaneous orders could oversell the last item. An atomic update or a transaction would fix this.
 - Order numbers are derived from the last order of the day, which has the same race.
 - Password reset is a stub: the endpoint responds, but no email is sent.
-- Some dependencies need major upgrades to clear `npm audit` advisories.
+- The email pattern in the models is slow on some long addresses and rejects valid endings such as `.info`.
+- Image uploads to Cloudinary are not covered by the tests.
 
 ## License
 
