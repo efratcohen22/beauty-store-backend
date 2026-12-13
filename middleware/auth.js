@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
@@ -103,5 +104,5 @@ exports.generateToken = (userId) => {
 
 // Generate session ID for anonymous users
 exports.generateSessionId = () => {
-  return `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  return `session_${crypto.randomUUID()}`;
 };

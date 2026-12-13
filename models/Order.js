@@ -151,7 +151,7 @@ orderSchema.virtual('totalItems').get(function() {
 });
 
 // Generate unique order number
-orderSchema.pre('validate', async function(next) {
+orderSchema.pre('validate', async function() {
   if (!this.orderNumber) {
     const date = new Date();
     const year = date.getFullYear().toString().slice(-2);
@@ -176,7 +176,6 @@ orderSchema.pre('validate', async function(next) {
     
     this.orderNumber = `ORD${year}${month}${day}${sequence.toString().padStart(3, '0')}`;
   }
-  next();
 });
 
 // Method to calculate total amount

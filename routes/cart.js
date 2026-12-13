@@ -137,7 +137,7 @@ router.put('/update', optionalAuth, async (req, res) => {
   try {
     const { productId, quantity } = req.body;
 
-    if (!productId || quantity === undefined) {
+    if (typeof productId !== 'string' || !productId || quantity === undefined) {
       return res.status(400).json({
         success: false,
         message: 'מזהה מוצר וכמות נדרשים'
